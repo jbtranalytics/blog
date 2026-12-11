@@ -1,0 +1,106 @@
+# Blog — agent notes
+
+A static blog in two halves:
+
+- **`content/`** — a plain library of Markdown. No toolchain, no build step.
+- **`web/`** — the only build. SvelteKit + Vite, prerendered into `web/build`,
+  deployed to GitHub Pages.
+
+## Ground rules
+
+- **One toolchain, and it lives in `web/`.** TypeScript, Svelte, JavaScript only.
+  Do not add a Python (or other) build step, and do not add tooling to
+  `content/` — it must stay readable by any editor or script.
+- **Content flows one way.** The renderer reads `content/`; `content/` never
+  knows the renderer exists. No generated files, config, or metadata are written
+  into it.
+- **Prerender everything.** No server runtime, no client-side data fetching.
+  Every route must appear in `web/build` as HTML.
+- **Build-time work is free, runtime work is not.** Highlighting, front matter,
+  and indexes happen at build time. Do not ship Markdown libraries to the browser.
+- **The site config is `web/src/lib/site.ts`.** Nothing else may hardcode the
+  site title, author, or `baseUrl`.
+
+## Ownership
+
+The split is absolute — do not blur it.
+
+| Thing | Owned by | Notes |
+| ----- | -------- | ----- |
+| Page bodies, images, files | `content/` | Inert data. Zero logic, zero config, no build step. |
+| Front matter | `content/` | Declarative metadata only (`title`, `date`, `tags`, `description`, `draft`). |
+| Parsing, Markdown → HTML, highlighting | `web/content-plugin.ts` | All logic. |
+| URLs, routing, layout, nav, chrome | `web/src/routes/`, `web/src/lib/site.ts` | All logic. |
+| Feed, sitemap, robots | `web/src/routes/*/+server.ts` | All logic, prerendered. |
+| Publishing | git + GitHub Actions | There is no CMS and no write path. |
+
+Consequences to keep true:
+
+- **Nothing writes into `content/`.** The only disk writes in the whole repo are
+  into `web/static/assets/` (the gitignored asset mirror) — always inside the
+  renderer, never the library.
+- **There is no create/edit mechanism.** No admin UI, no API, no form actions:
+  every endpoint is a prerendered `GET`. Adding or changing a post means a commit.
+- **`content/` is not the whole page.** It is every page *body*; header, footer,
+  nav links, site identity, tags index, and archive are renderer-side.
+
+## Commands
+
+```bash
+just dev      # pnpm dev
+just build    # pnpm build → web/build
+just check    # svelte-check (must report 0 errors)
+just new "Title" tag1,tag2
+just clean
+```
+
+Point the build at another library with `BLOG_CONTENT_DIR=/path/to/content`.
+
+## Where things live
+
+| Concern                 | File                                    |
+| ----------------------- | --------------------------------------- |
+| Content → virtual module| `web/content-plugin.ts`                 |
+| Virtual module types    | `web/src/blog-content.d.ts`             |
+| Asset mirror (generated)| `web/static/assets/`                    |
+| Site indexing           | `web/src/lib/content.ts`                |
+| Site identity           | `web/src/lib/site.ts`                   |
+| Routing / prerender     | `web/src/routes/`, `web/svelte.config.js` |
+| Styling                 | `web/src/app.css` (**prose** classes)   |
+| Feed / sitemap / robots | `web/src/routes/*/+server.ts`           |
+
+## Conventions
+
+- Two-space indent; single quotes; semicolons; no semicolons-free style mixing.
+- **Adding content must require nothing but a file.** Front matter is optional;
+  title falls back to the filename, date to a `YYYY-MM-DD-` prefix then to file
+  mtime. Do not reintroduce required fields — loosen, don't tighten.
+- `content/pages/*.md` → pages; every other `.md` under `content/` → posts.
+  Slugs come from the basename with any date prefix stripped; duplicate slugs
+  fail the build.
+- Non-Markdown files under `content/` are mirrored into `web/static/assets/`
+  (gitignored) and served at `/assets/<path>`; relative image links in a post are
+  rewritten against that post's own file. Names starting with `.` are skipped, so
+  `content/.drafts/` stays private.
+- **Base path discipline.** The site is deployed at
+  `https://jbtranalytics.github.io/blog/`, so `kit.paths.base` is `/blog`. Any
+  internal `href` in a component or route must go through `link()` from
+  `$lib/content`; hardcoded `/foo/` jumps to the domain root and 404s. Markdown
+  links are handled by the renderer — content never carries the prefix.
+- Components are presentational; data loading belongs in `+page.ts` or
+  `$lib/content.ts`.
+- `app.css` is hand-written and organized in sections (tokens → layout →
+  components → prose). Add new styles to the matching section.
+
+## Verify before finishing
+
+```bash
+just check && just build
+```
+
+Then confirm in `web/build`: `index.html`, `posts/<slug>/index.html`,
+`feed.xml`, `sitemap.xml`, `robots.txt`, `404.html`.
+
+Note: prerendering follows internal links, so a nav entry in `site.ts` without a
+matching page in `content/pages/` fails the build with
+`404 /about/ (linked from /)`. That is intended link validation.

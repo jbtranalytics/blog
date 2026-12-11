@@ -1,0 +1,32 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.py]
+indent_size = 4
+indent_style = space
+max_line_length = 88
+
+[{Justfile,*.just}]
+indent_size = 4
+indent_style = space
+
+[*.{sh,bash}]
+indent_size = 2
+indent_style = space
+
+[*.{css,html,js,jsx,json,jsonc,scss,ts,tsx,yaml,yml,toml,xml}]
+indent_size = 2
+indent_style = space
+
+[*.md]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab
