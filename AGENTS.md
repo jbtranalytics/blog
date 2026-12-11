@@ -6,6 +6,19 @@ A static blog in two halves:
 - **`web/`** — the only build. SvelteKit + Vite, prerendered into `web/build`,
   deployed to GitHub Pages.
 
+## Read this alongside `GLOSSARY.md`
+
+- **This file is the rules**: what to do, what not to do, commands, ownership.
+- **[`GLOSSARY.md`](./GLOSSARY.md) is the domain model**: one word per concept, plus
+  the disambiguation table for the words this repository overloads — *page*
+  (content page vs index page vs route component), *document* (content vs site vs
+  DOM global), *url* (path vs `link()` vs `absolute()`), *base* (path vs URL),
+  *meta*, *tag*, *asset*.
+
+Read the glossary before naming a variable, a component, a heading, or a commit,
+and add a row there **before** introducing a new concept. Do not invent a synonym
+for something it already resolved.
+
 ## Ground rules
 
 - **One toolchain, and it lives in `web/`.** TypeScript, Svelte, JavaScript only.
@@ -81,7 +94,8 @@ Point the build at another library with `BLOG_CONTENT_DIR=/path/to/content`.
 - Non-Markdown files under `content/` are mirrored into `web/static/assets/`
   (gitignored) and served at `/assets/<path>`; relative image links in a post are
   rewritten against that post's own file. Names starting with `.` are skipped, so
-  `content/.drafts/` stays private.
+  `content/.drafts/` never ships — and it is gitignored, so it never reaches the
+  repository either.
 - **Base path discipline.** The site is deployed at
   `https://jbtranalytics.github.io/blog/`, so `kit.paths.base` is `/blog`. Any
   internal `href` in a component or route must go through `link()` from
@@ -91,6 +105,9 @@ Point the build at another library with `BLOG_CONTENT_DIR=/path/to/content`.
   `$lib/content.ts`.
 - `app.css` is hand-written and organized in sections (tokens → layout →
   components → prose). Add new styles to the matching section.
+- Generated paths are gitignored and must stay that way: `web/build/`,
+  `web/.svelte-kit/`, `web/.vite/`, `web/static/assets/`, `*.tsbuildinfo`. Never
+  commit build output and never add an exception to the ignore file.
 
 ## Verify before finishing
 

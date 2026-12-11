@@ -159,6 +159,8 @@ caught the last few absolute paths in `app.html`.
 content/                     the library (plain Markdown)
   posts/*.md
   pages/*.md
+GLOSSARY.md                  what the words mean — read with AGENTS.md
+AGENTS.md                    the rules, commands, and ownership split
 Justfile                     convenience recipes (all pnpm)
 web/                         the renderer
   content-plugin.ts          content → virtual:blog-content
