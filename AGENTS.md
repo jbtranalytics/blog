@@ -19,6 +19,12 @@ Read the glossary before naming a variable, a component, a heading, or a commit,
 and add a row there **before** introducing a new concept. Do not invent a synonym
 for something it already resolved.
 
+**There is no `README.md`, deliberately.** It did five jobs at once — quick start,
+writing a post, previewing, deploying, layout — which is exactly the overload
+`GLOSSARY.md` exists to prevent. The rules, commands, and layout live here; the
+vocabulary lives there; the prose lives in `content/`. Do not reintroduce a README
+to restate any of it.
+
 ## Ground rules
 
 - **One toolchain, and it lives in `web/`.** TypeScript, Svelte, JavaScript only.
@@ -60,12 +66,21 @@ Consequences to keep true:
 ## Commands
 
 ```bash
-just dev      # pnpm dev
+just install  # pnpm install — Node 22+, pnpm 12+, no Python anywhere
+just dev      # http://localhost:5173/blog/
 just build    # pnpm build → web/build
+just preview  # serve web/build at http://localhost:4173/blog/
 just check    # svelte-check (must report 0 errors)
 just new "Title" tag1,tag2
-just clean
+just clean    # remove web/build and web/.svelte-kit
+just stat     # git status + diff --stat
+just commit "message"   # stage everything and commit a timestamped savepoint
 ```
+
+`just` is a convenience wrapper; `cd web && pnpm <recipe>` does the same thing.
+
+The `/blog/` suffix is real locally too. `kit.paths.base` is `/blog`, so a bare
+`localhost:5173/` is a 404 in dev, in preview, and on GitHub Pages alike.
 
 Point the build at another library with `BLOG_CONTENT_DIR=/path/to/content`.
 
@@ -73,6 +88,9 @@ Point the build at another library with `BLOG_CONTENT_DIR=/path/to/content`.
 
 | Concern                 | File                                    |
 | ----------------------- | --------------------------------------- |
+| Content library         | `content/` — `pages/` holds pages, every other `.md` is a post; non-Markdown files are assets |
+| Vocabulary              | `GLOSSARY.md` (read it with this file)  |
+| Task runner             | `Justfile`                              |
 | Content → virtual module| `web/content-plugin.ts`                 |
 | Virtual module types    | `web/src/blog-content.d.ts`             |
 | Asset mirror (generated)| `web/static/assets/`                    |
@@ -81,6 +99,7 @@ Point the build at another library with `BLOG_CONTENT_DIR=/path/to/content`.
 | Routing / prerender     | `web/src/routes/`, `web/svelte.config.js` |
 | Styling                 | `web/src/app.css` (**prose** classes)   |
 | Feed / sitemap / robots | `web/src/routes/*/+server.ts`           |
+| Prerendered output      | `web/build` — generated, never edited   |
 
 ## Conventions
 
@@ -117,6 +136,10 @@ just check && just build
 
 Then confirm in `web/build`: `index.html`, `posts/<slug>/index.html`,
 `feed.xml`, `sitemap.xml`, `robots.txt`, `404.html`.
+
+`web/build` has to be served, not opened from disk: module scripts and the
+`./_app/` asset URLs assume HTTP, so `file://` renders unstyled. `just preview`
+serves exactly what GitHub Pages serves.
 
 Note: prerendering follows internal links, so a nav entry in `site.ts` without a
 matching page in `content/pages/` fails the build with

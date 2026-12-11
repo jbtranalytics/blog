@@ -81,11 +81,18 @@ Do not copy these; correct them the next time you are in the file.
 | id | slug | slugs are the only identifiers in URLs |
 | header (as data) | front matter | headers are HTTP responses |
 | template, theme | route component, layout, `app.css` | Svelte components and CSS, not themes |
+| README | `AGENTS.md` (rules) or `GLOSSARY.md` (words) | one file cannot hold five concepts; see below |
 | CMS, admin, dashboard, upload, database, backend, API | *(nothing)* | there is no write path; publishing is a commit |
 | config file, settings | `web/src/lib/site.ts` | site identity has exactly one home |
 | static site generator config | `svelte.config.js` (`kit`) | the adapter and paths live there |
 | SSR, server render | prerender | there is no server at runtime |
 | page (for `/page/2/`) | index page 2 | see the collisions table |
+
+**No `README.md`.** It is the most overloaded filename there is: GitHub renders it,
+npm ships it, Docker copies it, and every project means something different by it.
+Here it meant quick start + writing + previewing + deploying + layout at once. Its
+concepts now live where they belong — commands and layout in `AGENTS.md`,
+vocabulary here, prose in `content/`. Do not add one back.
 
 ## Naming rules
 
