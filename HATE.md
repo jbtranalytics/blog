@@ -1,8 +1,9 @@
 # HATE.md — what this project refuses to do
 
-> **The rules are in [`AGENTS.md`](./AGENTS.md). The words are in
-> [`GLOSSARY.md`](./GLOSSARY.md).** This file is neither. It is the *rejection
-> log*: the things we have decided not to do, and the reason, so nobody
+> **The rules are in [`RULES.md`](./RULES.md). The words are in
+> [`GLOSSARY.md`](./GLOSSARY.md).** This file is neither, and
+> [`AGENTS.md`](./AGENTS.md) is only the index of what is where. This is the
+> *rejection log*: the things we have decided not to do, and the reason, so nobody
 > reintroduces one later because "every project has it".
 >
 > Each entry names a smell you can point at in a diff. Hate the pattern, never the
@@ -17,7 +18,7 @@
 The most overloaded filename in software: GitHub renders it, npm ships it, Docker
 copies it, and no two projects mean the same thing by it. Here it meant quick
 start + writing + previewing + deploying + layout — five concepts, one name. It is
-deleted. Rules went to `AGENTS.md`, words to `GLOSSARY.md`, prose to `content/`.
+deleted. Rules went to `RULES.md`, words to `GLOSSARY.md`, prose to `content/`.
 
 **Smell:** a file whose only qualification is that a tool assumes it exists.
 
@@ -27,6 +28,15 @@ deleted. Rules went to `AGENTS.md`, words to `GLOSSARY.md`, prose to `content/`.
 it — `GLOSSARY.md`, `HATE.md` — or do not create it.
 
 **Smell:** you cannot say what the file holds without "it's where we put…".
+
+### Context in `AGENTS.md`
+
+An index that quietly becomes a manual. `AGENTS.md` lists files and says what is in
+them; the rules are in `RULES.md`, the structure in `ARCHITECTURE.md`. The moment the
+index explains *why* something is the way it is, it competes with the file it points
+at, and the two start to drift.
+
+**Smell:** a bullet in `AGENTS.md` you cannot rewrite as "see `<file>`".
 
 ### Two words for one thing
 
@@ -176,6 +186,6 @@ Honesty beats consistency. These are open, not solved:
   shadowing the DOM global. Both are documented in `GLOSSARY.md` and neither is
   renamed yet.
 - **This file exists.** A list of what we refuse is one refactor away from being a
-  list of what we do. If an entry here has to be defended twice, it is a rule —
-  move it to `AGENTS.md`.
+  list of what we do. If an entry here has to be defended twice, it is a rule — move
+  it to `RULES.md`.
 

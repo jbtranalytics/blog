@@ -1,11 +1,13 @@
 # Glossary — what the words mean
 
-> **The rules live in [`AGENTS.md`](./AGENTS.md). Read that first.** It owns what
-> to do, what not to do, the commands, and the ownership split between `content/`
-> and `web/`. This file owns exactly one thing: **vocabulary**. Nothing here is a
-> requirement; everything here is a definition.
+> **The rules live in [`RULES.md`](./RULES.md). Read them first.** They own what to do,
+> what not to do, the commands, and the ownership split between `content/` and
+> `web/`. [`AGENTS.md`](./AGENTS.md) is only the index of what is where. This file
+> owns exactly one thing: **vocabulary**. Nothing here is a requirement; everything
+> here is a definition.
 >
-> If the two ever disagree, `AGENTS.md` is right and this file is stale — fix it.
+> If a rule and this file ever disagree, the rule is right and this file is stale —
+> fix it.
 > Before you name a variable, a component, a heading, or a commit, find the
 > concept below. **If the concept is missing, add it here in the same commit as
 > the code.** One concept, one word, one identifier — that is the whole mechanism.
@@ -81,7 +83,7 @@ Do not copy these; correct them the next time you are in the file.
 | id | slug | slugs are the only identifiers in URLs |
 | header (as data) | front matter | headers are HTTP responses |
 | template, theme | route component, layout, `app.css` | Svelte components and CSS, not themes |
-| README | `AGENTS.md` (rules) or `GLOSSARY.md` (words) | one file cannot hold five concepts; see below |
+| README | `RULES.md` (rules) or `GLOSSARY.md` (words) | one file cannot hold five concepts; see below |
 | CMS, admin, dashboard, upload, database, backend, API | *(nothing)* | there is no write path; publishing is a commit |
 | config file, settings | `web/src/lib/site.ts` | site identity has exactly one home |
 | static site generator config | `svelte.config.js` (`kit`) | the adapter and paths live there |
@@ -91,9 +93,9 @@ Do not copy these; correct them the next time you are in the file.
 **No `README.md`.** It is the most overloaded filename there is: GitHub renders it,
 npm ships it, Docker copies it, and every project means something different by it.
 Here it meant quick start + writing + previewing + deploying + layout at once. Its
-concepts now live where they belong — commands and layout in `AGENTS.md`,
-vocabulary here, prose in `content/`. `HATE.md` records the decision; do not add one
-back.
+concepts now live where they belong — rules in `RULES.md`, structure in
+`ARCHITECTURE.md`, vocabulary here, prose in `content/`. `HATE.md` records the
+decision; do not add one back.
 
 ## Naming rules
 
@@ -112,7 +114,9 @@ back.
 
 | Question | File |
 | -------- | ---- |
-| What are the rules, commands, and owners? | [`AGENTS.md`](./AGENTS.md) |
+| What are the rules? | [`RULES.md`](./RULES.md) |
+| How do the library and the renderer fit together? | [`ARCHITECTURE.md`](./ARCHITECTURE.md) |
+| Which file contains what? | [`AGENTS.md`](./AGENTS.md) |
 | What have we refused to build, and why? | [`HATE.md`](./HATE.md) |
 | How does a file become a content document? | `web/content-plugin.ts` |
 | How does a document get a URL, tags, time, excerpt? | `web/src/lib/content.ts` |
@@ -123,14 +127,14 @@ back.
 
 ## Keeping this honest
 
-- If `AGENTS.md` and this file disagree about behaviour, `AGENTS.md` is right.
+- If `RULES.md` and this file disagree about behaviour, `RULES.md` is right.
 - If the code uses a word this file forbids, one of them is wrong: fix the code or
   amend the row. Never leave both standing.
 - When a concept dies, delete its row. A glossary of dead words teaches nothing.
 
 ---
 
-**Still reading? Good — now read [`AGENTS.md`](./AGENTS.md) before changing
+**Still reading? Good — now read [`RULES.md`](./RULES.md) before changing
 anything.** This file tells you what to call things; that one tells you what to do
 with them.
 
