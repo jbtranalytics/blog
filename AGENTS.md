@@ -6,14 +6,13 @@ A static blog in two halves:
 - **`web/`** — the only build. SvelteKit + Vite, prerendered into `web/build`,
   deployed to GitHub Pages.
 
-## Read this alongside `GLOSSARY.md`
+## Three files, three jobs
 
-- **This file is the rules**: what to do, what not to do, commands, ownership.
-- **[`GLOSSARY.md`](./GLOSSARY.md) is the domain model**: one word per concept, plus
-  the disambiguation table for the words this repository overloads — *page*
-  (content page vs index page vs route component), *document* (content vs site vs
-  DOM global), *url* (path vs `link()` vs `absolute()`), *base* (path vs URL),
-  *meta*, *tag*, *asset*.
+| File | Holds | Read it for |
+| ---- | ----- | ----------- |
+| `AGENTS.md` (this) | the rules | what to do, what not to do, commands, ownership |
+| [`GLOSSARY.md`](./GLOSSARY.md) | the vocabulary | one word per concept, plus the disambiguation table for the words this repository overloads — *page* (content page vs index page vs route component), *document* (content vs site vs DOM global), *url* (path vs `link()` vs `absolute()`), *base* (path vs URL), *meta*, *tag*, *asset* |
+| [`HATE.md`](./HATE.md) | the refusals | what we will not build, and the reason — read it before proposing a feature, because the answer is often already no |
 
 Read the glossary before naming a variable, a component, a heading, or a commit,
 and add a row there **before** introducing a new concept. Do not invent a synonym
@@ -22,8 +21,8 @@ for something it already resolved.
 **There is no `README.md`, deliberately.** It did five jobs at once — quick start,
 writing a post, previewing, deploying, layout — which is exactly the overload
 `GLOSSARY.md` exists to prevent. The rules, commands, and layout live here; the
-vocabulary lives there; the prose lives in `content/`. Do not reintroduce a README
-to restate any of it.
+vocabulary lives there; the prose lives in `content/`; the refusals live in
+`HATE.md`. Do not reintroduce a README to restate any of it.
 
 ## Ground rules
 

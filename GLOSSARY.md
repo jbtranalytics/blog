@@ -92,7 +92,8 @@ Do not copy these; correct them the next time you are in the file.
 npm ships it, Docker copies it, and every project means something different by it.
 Here it meant quick start + writing + previewing + deploying + layout at once. Its
 concepts now live where they belong — commands and layout in `AGENTS.md`,
-vocabulary here, prose in `content/`. Do not add one back.
+vocabulary here, prose in `content/`. `HATE.md` records the decision; do not add one
+back.
 
 ## Naming rules
 
@@ -112,6 +113,7 @@ vocabulary here, prose in `content/`. Do not add one back.
 | Question | File |
 | -------- | ---- |
 | What are the rules, commands, and owners? | [`AGENTS.md`](./AGENTS.md) |
+| What have we refused to build, and why? | [`HATE.md`](./HATE.md) |
 | How does a file become a content document? | `web/content-plugin.ts` |
 | How does a document get a URL, tags, time, excerpt? | `web/src/lib/content.ts` |
 | What is the site's identity, nav, and `baseUrl`? | `web/src/lib/site.ts` |
