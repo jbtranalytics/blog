@@ -14,7 +14,7 @@ Two separate things:
 
 ```bash
 just install   # pnpm install
-just dev       # http://localhost:5173
+just dev       # http://localhost:5173/blog/
 just build     # static site in web/build
 just preview   # serve the build locally
 ```
@@ -24,14 +24,15 @@ just preview   # serve the build locally
 ## Viewing the build
 
 `just build` writes plain files to `web/build`, and **they must be served** —
-opening `web/build/index.html` from disk will not look right (asset URLs and
-module scripts assume HTTP). Use:
+opening `web/build/index.html` from disk will not look right (module scripts
+assume HTTP). Use:
 
 ```bash
-just preview   # http://localhost:4173
+just preview   # http://localhost:4173/blog/
 ```
 
-The same output is what GitHub Pages serves, so this is a true preview.
+The trailing `/blog/` matches production: `kit.paths.base` is `/blog`, so bare
+`http://localhost:5173/` is a 404 both locally and on GitHub Pages.
 
 ## Writing a post
 
